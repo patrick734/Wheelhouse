@@ -14,9 +14,9 @@ export const SITE = {
   /** On-chain addresses on Elysium mainnet (chain 99901). Empty = not deployed yet. */
   addresses: {
     /** The WheelhouseVault (contracts/script/Deploy.s.sol prints it). */
-    vault: "" as `0x${string}` | "",
+    vault: "0x69420673012276c96EdcF34BFdC46A67a40E365F" as `0x${string}` | "",
     /** Block the vault was deployed at, so round history doesn't scan the whole chain. */
-    vaultDeployBlock: 0,
+    vaultDeployBlock: 14646328,
     /** Elystrike's options desk, where the vault writes its options. */
     desk: "0x1a30EBf9CFe225c2E5Bf32daE7039623Ee0593E0" as `0x${string}`,
     /** Uniswap v4 PoolManager on Elysium. */
