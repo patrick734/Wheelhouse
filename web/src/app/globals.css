@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050607;
+  --color-panel: #0a0d10;
+  --color-panel-2: #0e1317;
+  --color-line: #1a2229;
+  --color-line-2: #243039;
+  --color-text: #e6edf3;
+  --color-soft: #b4c0cb;
+  --color-muted: #7d8a96;
+  --color-dim: #4e5a65;
+  --color-gold: #f5b942;
+  --color-gold-deep: #d99a1e;
+  --color-sea: #5cc8e8;
+  --color-amber: #fbbf24;
+  --color-red: #f87171;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgb(92 200 232 / 0.3); }
+}
+
+@layer components {
+  .panel { border: 1px solid var(--color-line); background: var(--color-panel); }
+  .label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 16px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--color-line-2); color: var(--color-text); background: transparent; transition: background 120ms, border-color 120ms;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--color-muted); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: var(--color-gold); border-color: var(--color-gold); color: #1a1204; }
+  .btn-gold:hover:not(:disabled) { background: #f8cd74; border-color: #f8cd74; }
+  .btn-gold:disabled { background: transparent; border-color: rgb(245 185 66 / 0.35); color: var(--color-gold); opacity: 0.7; }
+  .btn-sea { border-color: rgb(92 200 232 / 0.6); color: var(--color-sea); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid var(--color-line-2);
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-soft);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 9999px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  input[type="range"] { accent-color: var(--color-gold); }
+}
